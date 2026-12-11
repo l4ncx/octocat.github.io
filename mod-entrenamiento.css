@@ -236,61 +236,56 @@
 #mod-entrenamiento .stat-value.accent {
     color: var(--accent-secondary);
 }
-#mod-entrenamiento .live-weight-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    padding: 8px 14px;
-    border-radius: 14px;
-}
-
-#mod-entrenamiento .live-weight-box label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-}
-
-#mod-entrenamiento .live-weight-input {
-    width: 78px;
-    background-color: var(--bg-main);
-    border: 1px solid rgba(236, 239, 241, 0.14);
-    border-radius: 10px;
-    padding: 6px 10px;
-    color: var(--text-primary);
-    font-size: 1rem;
-    font-weight: 800;
-    text-align: center;
-    outline: none;
-}
-
-#mod-entrenamiento .live-weight-input:focus {
-    border-color: var(--accent-primary);
-}
-/* =========================================================
-   FIN ESTILOS MÓDULO 3
-   ========================================================= */
 .live-weight-box {
     margin-top: 14px;
-    display: inline-flex;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 10px;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 8px 14px;
+    border-radius: 16px;
+    padding: 10px 14px;
 }
 
-.live-weight-box label {
+.weight-type-switch {
+    display: flex;
+    background: var(--bg-main);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 4px;
+}
+
+.type-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.type-btn.active {
+    background: var(--accent-primary);
+    color: #081014;
+}
+
+.weight-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.weight-input-row label {
     font-size: 0.85rem;
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.live-weight-box input {
-    width: 78px;
+.weight-input-row input {
+    width: 82px;
     background: var(--bg-main);
     border: 1px solid rgba(0, 168, 204, 0.35);
     border-radius: 10px;
@@ -302,6 +297,6 @@
     outline: none;
 }
 
-.live-weight-box input:focus {
+.weight-input-row input:focus {
     border-color: var(--accent-primary);
 }
