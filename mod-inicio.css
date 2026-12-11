@@ -1,0 +1,219 @@
+/* =========================================================
+   INICIO ESTILOS MÓDULO 1: INTERFAZ INICIAL (MENÚ SEMANAL)
+   ========================================================= */
+#mod-inicio .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 2px 20px;
+}
+
+#mod-inicio .brand-subtitle {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+#mod-inicio .brand h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+#mod-inicio .brand h1 .accent {
+    color: var(--accent-primary);
+}
+
+#mod-inicio .btn-settings {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#mod-inicio .btn-settings svg {
+    width: 21px;
+    height: 21px;
+}
+
+#mod-inicio .btn-settings:active {
+    transform: scale(0.94);
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent-primary);
+}
+
+#mod-inicio .days-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    padding-bottom: 16px;
+}
+
+#mod-inicio .day-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 16px 14px 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#mod-inicio .day-card:active {
+    transform: scale(0.985);
+    background-color: var(--bg-card-hover);
+}
+
+#mod-inicio .day-card.is-today {
+    border: 1.5px solid var(--accent-primary);
+    background: linear-gradient(135deg, rgba(0, 168, 204, 0.12) 0%, var(--bg-card) 65%);
+    box-shadow: 0 6px 20px rgba(0, 168, 204, 0.12);
+}
+
+#mod-inicio .day-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#mod-inicio .day-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#mod-inicio .day-name {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#mod-inicio .badge-today {
+    display: none;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--bg-main);
+    background-color: var(--accent-primary);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+#mod-inicio .day-card.is-today .badge-today {
+    display: inline-block;
+}
+
+#mod-inicio .day-muscles {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#mod-inicio .day-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#mod-inicio .avg-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-secondary);
+    background-color: rgba(0, 201, 167, 0.12);
+    border: 1px solid rgba(0, 201, 167, 0.22);
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+#mod-inicio .avg-pill.empty {
+    color: var(--text-secondary);
+    background-color: rgba(144, 164, 174, 0.08);
+    border-color: transparent;
+}
+
+#mod-inicio .btn-edit {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: none;
+    background-color: rgba(236, 239, 241, 0.05);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#mod-inicio .btn-edit svg {
+    width: 17px;
+    height: 17px;
+}
+
+#mod-inicio .btn-edit:active {
+    background-color: rgba(0, 168, 204, 0.18);
+    color: var(--accent-primary);
+}
+
+#mod-inicio .day-card.is-empty {
+    opacity: 0.62;
+    border-style: dashed;
+    border-color: rgba(144, 164, 174, 0.22);
+}
+
+#mod-inicio .day-card.is-empty.is-today {
+    opacity: 0.9;
+    border-style: solid;
+    border-color: var(--accent-primary);
+}
+
+#mod-inicio .weekly-banner {
+    margin-top: auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+#mod-inicio .weekly-banner strong {
+    color: var(--text-primary);
+}
+
+#mod-inicio .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-secondary);
+    box-shadow: 0 0 8px var(--accent-secondary);
+    flex-shrink: 0;
+}
+/* =========================================================
+   FIN ESTILOS MÓDULO 1
+   ========================================================= */

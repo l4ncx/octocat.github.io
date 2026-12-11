@@ -1,0 +1,274 @@
+/* =========================================================
+   INICIO ESTILOS MÓDULO 3: ENTRENAMIENTO EN VIVO
+   ========================================================= */
+#mod-entrenamiento .live-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0 14px;
+}
+
+#mod-entrenamiento .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 14px 10px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.14s ease, color 0.2s ease;
+}
+
+#mod-entrenamiento .btn-back svg {
+    width: 18px;
+    height: 18px;
+}
+
+#mod-entrenamiento .btn-back:active {
+    transform: scale(0.95);
+    color: var(--text-primary);
+}
+
+#mod-entrenamiento .live-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#mod-entrenamiento .live-progress {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+#mod-entrenamiento .live-crono {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cuerpo principal centrado */
+#mod-entrenamiento .live-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0 6px;
+}
+
+#mod-entrenamiento .live-day-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    background-color: rgba(0, 168, 204, 0.12);
+    border: 1px solid rgba(0, 168, 204, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+#mod-entrenamiento .live-exercise-box {
+    text-align: center;
+    padding: 0 8px;
+    margin-top: 10px;
+}
+
+#mod-entrenamiento #live-ejercicio-nombre {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+#mod-entrenamiento #live-ejercicio-reps {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+/* Contador gigante de series (1/4 -> 4/4) */
+#mod-entrenamiento .live-series-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 28px;
+    width: 100%;
+    padding: 32px 16px;
+    margin: 16px 0;
+}
+
+#mod-entrenamiento .series-number {
+    font-size: 5.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent-primary);
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 6px 28px rgba(0, 168, 204, 0.25);
+}
+
+#mod-entrenamiento .series-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+/* Zona inferior del pulgar */
+#mod-entrenamiento .live-action-zone {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#mod-entrenamiento .live-next {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    min-height: 20px;
+}
+
+#mod-entrenamiento .btn-live-primary {
+    width: 100%;
+    min-height: 60px;
+    border: none;
+    border-radius: 18px;
+    background-color: var(--accent-primary);
+    color: var(--bg-main);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 168, 204, 0.28);
+    transition: transform 0.14s ease, filter 0.2s ease;
+}
+
+#mod-entrenamiento .btn-live-primary.btn-terminado {
+    background-color: var(--accent-secondary);
+    box-shadow: 0 8px 24px rgba(0, 201, 167, 0.28);
+}
+
+#mod-entrenamiento .btn-live-primary:active {
+    transform: scale(0.97);
+    filter: brightness(0.93);
+}
+
+/* Vista de rutina completada */
+#mod-entrenamiento .live-complete {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+#mod-entrenamiento .complete-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: rgba(0, 201, 167, 0.15);
+    border: 2px solid var(--accent-secondary);
+    color: var(--accent-secondary);
+    font-size: 2.2rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mod-entrenamiento .complete-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: -6px;
+}
+
+#mod-entrenamiento .complete-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0 20px;
+}
+
+#mod-entrenamiento .stat-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#mod-entrenamiento .stat-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+#mod-entrenamiento .stat-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+#mod-entrenamiento .stat-value.accent {
+    color: var(--accent-secondary);
+}
+#mod-entrenamiento .live-weight-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 8px 14px;
+    border-radius: 14px;
+}
+
+#mod-entrenamiento .live-weight-box label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+#mod-entrenamiento .live-weight-input {
+    width: 78px;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(236, 239, 241, 0.14);
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+    outline: none;
+}
+
+#mod-entrenamiento .live-weight-input:focus {
+    border-color: var(--accent-primary);
+}
+/* =========================================================
+   FIN ESTILOS MÓDULO 3
+   ========================================================= */

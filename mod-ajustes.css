@@ -1,0 +1,253 @@
+/* =========================================================
+   INICIO ESTILOS MÓDULO 5: AJUSTES Y RESPALDO
+   ========================================================= */
+#mod-ajustes .settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0 18px;
+}
+
+#mod-ajustes .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 14px 10px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+#mod-ajustes .btn-back svg {
+    width: 18px;
+    height: 18px;
+}
+
+#mod-ajustes .btn-back:active {
+    transform: scale(0.95);
+    background-color: var(--bg-card-hover);
+}
+
+#mod-ajustes .settings-title-box {
+    text-align: right;
+}
+
+#mod-ajustes .settings-subtitle {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--text-secondary);
+}
+
+#mod-ajustes h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+#mod-ajustes .settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+}
+
+#mod-ajustes .setting-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+#mod-ajustes .setting-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#mod-ajustes .setting-row-head label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#mod-ajustes .setting-hint {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-secondary);
+    background-color: rgba(0, 201, 167, 0.12);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+#mod-ajustes .setting-input {
+    width: 100%;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(236, 239, 241, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: var(--font-main);
+    outline: none;
+}
+
+#mod-ajustes .setting-input:focus {
+    border-color: var(--accent-primary);
+}
+
+/* Interruptor de sonido */
+#mod-ajustes .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+}
+
+#mod-ajustes .toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#mod-ajustes .toggle-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#mod-ajustes .toggle-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+#mod-ajustes .toggle-input {
+    display: none;
+}
+
+#mod-ajustes .toggle-switch {
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: rgba(144, 164, 174, 0.28);
+    position: relative;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+#mod-ajustes .toggle-switch::after {
+    content: '';
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--text-primary);
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s ease;
+}
+
+#mod-ajustes .toggle-input:checked + .toggle-switch {
+    background-color: var(--accent-secondary);
+}
+
+#mod-ajustes .toggle-input:checked + .toggle-switch::after {
+    transform: translateX(22px);
+}
+
+/* Respaldo JSON */
+#mod-ajustes .card-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+#mod-ajustes .card-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+#mod-ajustes .backup-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#mod-ajustes .btn-setting-secondary,
+#mod-ajustes .btn-setting-primary {
+    min-height: 48px;
+    border-radius: 13px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.14s ease, filter 0.2s ease;
+}
+
+#mod-ajustes .btn-setting-secondary {
+    background-color: var(--bg-main);
+    border: 1px solid rgba(236, 239, 241, 0.12);
+    color: var(--text-primary);
+}
+
+#mod-ajustes .btn-setting-primary {
+    background-color: var(--accent-primary);
+    border: none;
+    color: var(--bg-main);
+}
+
+#mod-ajustes .btn-setting-secondary:active,
+#mod-ajustes .btn-setting-primary:active {
+    transform: scale(0.96);
+    filter: brightness(0.92);
+}
+
+#mod-ajustes .backup-status {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-secondary);
+    min-height: 18px;
+}
+
+/* Tarjeta reservada EMG v2.0 */
+#mod-ajustes .emg-card {
+    border: 1px dashed rgba(0, 168, 204, 0.35);
+    background: linear-gradient(135deg, rgba(0, 168, 204, 0.08) 0%, var(--bg-card) 75%);
+}
+
+#mod-ajustes .emg-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--accent-primary);
+    background-color: rgba(0, 168, 204, 0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+#mod-ajustes .settings-footer {
+    text-align: center;
+    padding-top: 16px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+/* =========================================================
+   FIN ESTILOS MÓDULO 5
+   ========================================================= */

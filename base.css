@@ -1,0 +1,72 @@
+/* =========================================================
+   MÓDULO BASE: PALETA NORDIC ATHLETIC + FORMATO CELULAR
+   ========================================================= */
+:root {
+    --bg-desktop: #081014;
+    --bg-main: #111E25;
+    --bg-card: #1D2E38;
+    --bg-card-hover: #233845;
+    --accent-primary: #00A8CC;
+    --accent-secondary: #00C9A7;
+    --text-primary: #ECEFF1;
+    --text-secondary: #90A4AE;
+    --border-subtle: rgba(236, 239, 241, 0.06);
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    min-height: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Cada módulo tiene el diseño y tamaño de pantalla de celular */
+.screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 412px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background-color: var(--bg-main);
+    padding: calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Marco tipo iPhone centrado al probar en computadora */
+@media (min-width: 500px) {
+    body {
+        background-color: var(--bg-desktop);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .screen {
+        min-height: 820px;
+        max-height: 92vh;
+        border-radius: 36px;
+        border: 3px solid #263B47;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        overflow-y: auto;
+    }
+}

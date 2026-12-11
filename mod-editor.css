@@ -1,0 +1,291 @@
+/* =========================================================
+   INICIO ESTILOS MÓDULO 2: EDITOR DE RUTINA
+   ========================================================= */
+#mod-editor .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0 18px;
+    gap: 12px;
+}
+
+#mod-editor .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 14px 10px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+#mod-editor .btn-back svg {
+    width: 18px;
+    height: 18px;
+}
+
+#mod-editor .btn-back:active {
+    transform: scale(0.95);
+    background-color: var(--bg-card-hover);
+}
+
+#mod-editor .editor-title-box {
+    text-align: right;
+}
+
+#mod-editor .editor-subtitle {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--text-secondary);
+}
+
+#mod-editor #editor-dia-nombre {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+#mod-editor .editor-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    padding-bottom: 12px;
+}
+
+#mod-editor .editor-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+#mod-editor .field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+#mod-editor label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+#mod-editor .field-header label {
+    margin-bottom: 0;
+}
+
+#mod-editor .save-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-secondary);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+#mod-editor .save-badge.visible {
+    opacity: 1;
+}
+
+#mod-editor .editor-input {
+    width: 100%;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(236, 239, 241, 0.1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#mod-editor .editor-input::placeholder {
+    color: rgba(144, 164, 174, 0.55);
+}
+
+#mod-editor .editor-input:focus {
+    border-color: var(--accent-primary);
+}
+
+/* Cabecera de lista de ejercicios */
+#mod-editor .editor-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+#mod-editor .editor-section-head h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#mod-editor .count-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background-color: rgba(0, 168, 204, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Lista de ejercicios */
+#mod-editor .exercise-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#mod-editor .exercise-empty {
+    text-align: center;
+    padding: 22px 14px;
+    border-radius: 16px;
+    border: 1px dashed rgba(144, 164, 174, 0.25);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+}
+
+#mod-editor .exercise-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 12px 12px 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#mod-editor .exercise-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+#mod-editor .exercise-order {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background-color: rgba(0, 168, 204, 0.14);
+    color: var(--accent-primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#mod-editor .exercise-info {
+    min-width: 0;
+}
+
+#mod-editor .exercise-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#mod-editor .exercise-meta {
+    font-size: 0.78rem;
+    color: var(--accent-secondary);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+#mod-editor .exercise-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+#mod-editor .btn-mini {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(236, 239, 241, 0.05);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#mod-editor .btn-mini svg {
+    width: 16px;
+    height: 16px;
+}
+
+#mod-editor .btn-mini:active {
+    background-color: rgba(0, 168, 204, 0.18);
+    color: var(--accent-primary);
+}
+
+#mod-editor .btn-mini.btn-delete:active {
+    background-color: rgba(255, 92, 92, 0.18);
+    color: #FF6B6B;
+}
+
+/* Formulario agregar ejercicio */
+#mod-editor .add-form {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#mod-editor .form-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+}
+
+#mod-editor .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#mod-editor .btn-add-exercise {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--accent-primary);
+    color: var(--bg-main);
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform 0.14s ease, filter 0.2s ease;
+}
+
+#mod-editor .btn-add-exercise:active {
+    transform: scale(0.98);
+    filter: brightness(0.92);
+}
+/* =========================================================
+   FIN ESTILOS MÓDULO 2
+   ========================================================= */

@@ -1,0 +1,9 @@
+{
+  "name": "AppGym",
+  "short_name": "AppGym",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111E25",
+  "theme_color": "#111E25"
+}

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#111E25">
+    <title>AppGym</title>
+
+    <!-- ESTILOS GLOBALES (PALETA NORDIC ATHLETIC) -->
+    <link rel="stylesheet" href="css/base.css">
+
+    <!-- ESTILOS POR MÓDULO -->
+    <link rel="stylesheet" href="css/mod-inicio.css">
+    <!-- Módulo 2: Editor de Rutina -->
+    <link rel="stylesheet" href="css/mod-editor.css">
+    <!-- Módulo 3: Entrenamiento en Vivo -->
+    <link rel="stylesheet" href="css/mod-entrenamiento.css">
+    <!-- Módulo 4: Temporizador de Descanso -->
+    <link rel="stylesheet" href="css/mod-descanso.css">
+    <!-- Módulo 5: Ajustes y Respaldo -->
+    <link rel="stylesheet" href="css/mod-ajustes.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Aquí agregaremos: mod-editor.css, mod-entrenamiento.css, mod-descanso.css, mod-ajustes.css -->
+</head>
+<body>
+    <!-- =======================================================
+             INICIO MÓDULO 1: INTERFAZ INICIAL (MENÚ SEMANAL)
+             ======================================================= -->
+        <section id="mod-inicio" class="screen active">
+            <header class="app-header">
+                <div class="brand">
+                    <span class="brand-subtitle">MI RUTINA</span>
+                    <h1>APP<span class="accent">GYM</span></h1>
+                </div>
+                <button type="button" class="btn-settings" id="btn-ajustes" aria-label="Ajustes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </header>
+
+            <main class="days-list" id="lista-dias">
+                <article class="day-card is-empty" data-day="1">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Lunes</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Lunes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="2">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Martes</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Martes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="3">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Miércoles</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Miércoles">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="4">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Jueves</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Jueves">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="5">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Viernes</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Viernes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="6">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Sábado</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Sábado">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="day-card is-empty" data-day="0">
+                    <div class="day-main">
+                        <div class="day-title-row">
+                            <h2 class="day-name">Domingo</h2>
+                            <span class="badge-today">HOY</span>
+                        </div>
+                        <p class="day-muscles">Sin rutina · Toca el lápiz para agregar</p>
+                    </div>
+                    <div class="day-actions">
+                        <span class="avg-pill empty">--</span>
+                        <button type="button" class="btn-edit" aria-label="Editar Domingo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        </button>
+                    </div>
+                </article>
+            </main>
+
+            <footer class="weekly-banner">
+                <span class="status-dot"></span>
+                <p><strong>0</strong> entrenamientos completados esta semana</p>
+            </footer>
+        </section>
+        <!-- =======================================================
+             FIN MÓDULO 1: INTERFAZ INICIAL (MENÚ SEMANAL)
+             ======================================================= -->
+
+
+        <!-- =======================================================
+             INICIO MÓDULO 2: EDITOR DE RUTINA
+             ======================================================= -->
+        <section id="mod-editor" class="screen">
+            <header class="editor-header">
+                <button type="button" class="btn-back" id="btn-editor-volver" aria-label="Volver al inicio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Volver</span>
+                </button>
+                <div class="editor-title-box">
+                    <span class="editor-subtitle">EDITAR RUTINA</span>
+                    <h2 id="editor-dia-nombre">Lunes</h2>
+                </div>
+            </header>
+
+            <main class="editor-body">
+                <!-- Descripción de músculos del día -->
+                <div class="editor-card">
+                    <div class="field-header">
+                        <label for="input-musculos">Músculos del día</label>
+                        <span class="save-badge" id="badge-guardado">Guardado</span>
+                    </div>
+                    <input type="text" id="input-musculos" class="editor-input" placeholder="Ej. Pecho y Tríceps" autocomplete="off">
+                </div>
+
+                <!-- Lista de ejercicios agregados -->
+                <div class="editor-section-head">
+                    <h3>Ejercicios</h3>
+                    <span class="count-pill" id="editor-contador-ejercicios">0 ejercicios</span>
+                </div>
+
+                <ul class="exercise-list" id="lista-ejercicios-editor">
+                    <!-- Se llena automáticamente con js/mod-editor.js -->
+                </ul>
+
+                <!-- Formulario para agregar ejercicio -->
+                <form class="editor-card add-form" id="form-agregar-ejercicio">
+                    <h3 class="form-title">+ Agregar ejercicio</h3>
+
+                    <div class="field-group">
+                        <label for="input-ejercicio">Nombre del ejercicio</label>
+                        <input type="text" id="input-ejercicio" class="editor-input" placeholder="Ej. Press de banca" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="input-series">Series</label>
+                            <input type="number" id="input-series" class="editor-input" min="1" max="20" placeholder="4" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="input-reps">Repeticiones</label>
+                            <input type="text" id="input-reps" class="editor-input" placeholder="10-12" autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-add-exercise">Agregar ejercicio</button>
+                </form>
+            </main>
+        </section>
+        <!-- =======================================================
+             FIN MÓDULO 2: EDITOR DE RUTINA
+             ======================================================= -->
+
+
+       <!-- =======================================================
+             INICIO MÓDULO 3: ENTRENAMIENTO EN VIVO
+             ======================================================= -->
+        <section id="mod-entrenamiento" class="screen">
+            <header class="live-header">
+                <button type="button" class="btn-back" id="btn-live-salir" aria-label="Salir del entrenamiento">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Salir</span>
+                </button>
+                <div class="live-meta">
+                    <span class="live-progress" id="live-progreso">Ejercicio 1 de 1</span>
+                    <span class="live-crono" id="live-cronometro">0m 0s</span>
+                </div>
+            </header>
+
+            <!-- Vista activa de ejercicio -->
+            <main class="live-body" id="live-vista-activa">
+                <div class="live-day-pill" id="live-dia-badge">Lunes</div>
+
+                <div class="live-exercise-box">
+                    <h2 id="live-ejercicio-nombre">Press de Banca</h2>
+                    <p id="live-ejercicio-reps">10-12 repeticiones</p>
+                </div>
+
+                <div class="live-weight-box">
+                        <label for="live-ejercicio-peso">Peso usado (kg):</label>
+                        <input type="number" id="live-ejercicio-peso" class="live-weight-input" min="0" step="0.5" placeholder="0">
+                    </div>
+
+                <div class="live-series-box">
+                    <span class="series-number" id="live-serie-contador">1/4</span>
+                    <span class="series-label">SERIE ACTUAL</span>
+                </div>
+
+                <div class="live-action-zone">
+                    <p class="live-next" id="live-siguiente">Siguiente: —</p>
+                    <button type="button" id="btn-iniciar-rutina" class="btn-live-primary">
+                        Iniciar rutina
+                    </button>
+                    <button type="button" id="btn-terminado-serie" class="btn-live-primary btn-terminado" style="display: none;">
+                        Terminado
+                    </button>
+                </div>
+            </main>
+
+            <!-- Vista de resumen al completar la última serie del último ejercicio -->
+            <div class="live-complete" id="live-vista-completada" style="display: none;">
+                <div class="complete-icon">✓</div>
+                <h2>¡Rutina completada!</h2>
+                <p class="complete-subtitle" id="complete-dia-texto">Lunes</p>
+
+                <div class="complete-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">TIEMPO DE HOY</span>
+                        <span class="stat-value" id="complete-tiempo-hoy">0m 0s</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">PROMEDIO DEL DÍA</span>
+                        <span class="stat-value accent" id="complete-promedio-dia">0m 0s</span>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-complete-volver" class="btn-live-primary">
+                    Volver al menú
+                </button>
+            </div>
+        </section>
+        <!-- =======================================================
+             FIN MÓDULO 3: ENTRENAMIENTO EN VIVO
+             ======================================================= -->
+
+
+       <!-- =======================================================
+             INICIO MÓDULO 4: TEMPORIZADOR DE DESCANSO
+             ======================================================= -->
+        <section id="mod-descanso" class="screen">
+            <header class="rest-header">
+                <span class="rest-badge" id="descanso-estado">DESCANSO</span>
+                <p class="rest-next-label" id="descanso-siguiente">Siguiente: —</p>
+            </header>
+
+            <main class="rest-body">
+                <div class="rest-ring" id="descanso-aro">
+                    <span class="rest-timer" id="descanso-timer">03:00</span>
+                    <span class="rest-meta" id="descanso-meta">Meta: 03:00</span>
+                </div>
+
+                <div class="rest-alert" id="descanso-alerta">
+                    ¡Tiempo Terminado!
+                </div>
+            </main>
+
+            <footer class="rest-actions">
+                <button type="button" id="btn-descanso-mas30" class="btn-rest-secondary">+30s</button>
+                <button type="button" id="btn-descanso-continuar" class="btn-rest-primary">Omitir</button>
+            </footer>
+        </section>
+        <!-- =======================================================
+             FIN MÓDULO 4: TEMPORIZADOR DE DESCANSO
+             ======================================================= -->
+
+
+        <!-- =======================================================
+             INICIO MÓDULO 5: AJUSTES Y RESPALDO
+             ======================================================= -->
+        <section id="mod-ajustes" class="screen">
+            <header class="settings-header">
+                <button type="button" class="btn-back" id="btn-ajustes-volver" aria-label="Volver al inicio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Volver</span>
+                </button>
+                <div class="settings-title-box">
+                    <span class="settings-subtitle">CONFIGURACIÓN</span>
+                    <h2>Ajustes</h2>
+                </div>
+            </header>
+
+            <main class="settings-body">
+                <!-- Parámetros de entrenamiento -->
+                <div class="setting-card">
+                    <div class="setting-row-head">
+                        <label for="ajuste-descanso-seg">Descanso entre series (segundos)</label>
+                        <span class="setting-hint" id="ajuste-descanso-preview">03:00</span>
+                    </div>
+                    <input type="number" id="ajuste-descanso-seg" class="setting-input" min="10" max="600" step="5" value="180">
+                </div>
+
+                <div class="setting-card">
+                    <label class="toggle-row" for="ajuste-sonido">
+                        <div class="toggle-text">
+                            <span class="toggle-title">Alerta sonora (00:00)</span>
+                            <span class="toggle-desc">Emite un tono al terminar el descanso</span>
+                        </div>
+                        <input type="checkbox" id="ajuste-sonido" class="toggle-input" checked>
+                        <span class="toggle-switch"></span>
+                    </label>
+                </div>
+
+                <!-- Respaldo JSON (RES-03) -->
+                <div class="setting-card">
+                    <h3 class="card-title">Respaldo de datos (JSON)</h3>
+                    <p class="card-desc">Guarda o restaura tus rutinas e historial de promedios por día.</p>
+                    <div class="backup-buttons">
+                        <button type="button" id="btn-exportar-json" class="btn-setting-secondary">Exportar JSON</button>
+                        <button type="button" id="btn-importar-json" class="btn-setting-primary">Importar JSON</button>
+                        <input type="file" id="input-importar-json" accept=".json,application/json" style="display: none;">
+                    </div>
+                    <p class="backup-status" id="backup-status"></p>
+                </div>
+
+                <!-- Espacio reservado v2.0 (EMG) -->
+                <div class="setting-card emg-card">
+                    <span class="emg-badge">V2.0 · PRÓXIMAMENTE</span>
+                    <h3 class="card-title">Sensores de Electromiografía (EMG)</h3>
+                    <p class="card-desc">Espacio reservado para calibración, interruptor de grabación por serie y conexión Wi-Fi local (ESP32 / WebSockets).</p>
+                </div>
+            </main>
+
+            <footer class="settings-footer">
+                <span>AppGym v1.0 · Nordic Athletic</span>
+            </footer>
+        </section>
+        <!-- =======================================================
+             FIN MÓDULO 5: AJUSTES Y RESPALDO
+             ======================================================= -->
+
+    </div>
+
+    <!-- SCRIPTS POR MÓDULO -->
+    <script src="js/storage.js"></script>
+    <script src="js/mod-inicio.js"></script>
+    <script src="js/mod-editor.js"></script>
+    <script src="js/mod-entrenamiento.js"></script>
+    <script src="js/mod-descanso.js"></script>
+    <script src="js/mod-ajustes.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+</body>
+</html>
