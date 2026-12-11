@@ -1,20 +1,20 @@
-const CACHE_NAME = 'appgym-v2';
+const CACHE_NAME = 'appgym-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/base.css',
-  './css/mod-inicio.css',
-  './css/mod-editor.css',
-  './css/mod-entrenamiento.css',
-  './css/mod-descanso.css',
-  './css/mod-ajustes.css',
-  './js/storage.js',
-  './js/mod-inicio.js',
-  './js/mod-editor.js',
-  './js/mod-entrenamiento.js',
-  './js/mod-descanso.js',
-  './js/mod-ajustes.js'
+  './base.css',
+  './mod-inicio.css',
+  './mod-editor.css',
+  './mod-entrenamiento.css',
+  './mod-descanso.css',
+  './mod-ajustes.css',
+  './storage.js',
+  './mod-inicio.js',
+  './mod-editor.js',
+  './mod-entrenamiento.js',
+  './mod-descanso.js',
+  './mod-ajustes.js'
 ];
 
 self.addEventListener('install', (event) => {
