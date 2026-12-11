@@ -1,5 +1,5 @@
 /* =========================================================
-   INICIO JS MÓDULO 3: ENTRENAMIENTO EN VIVO (INDEXEDDB + PESO)
+   INICIO JS MÓDULO 3: ENTRENAMIENTO EN VIVO (CON PESO)
    ========================================================= */
 (function initModuloEntrenamiento() {
     let estado = {
@@ -10,7 +10,7 @@
         iniciada: false,
         inicioTimestamp: null,
         intervaloCrono: null,
-        pesosSesion: {} // Guarda el peso usado por índice de ejercicio
+        pesosSesion: {}
     };
 
     const elDiaBadge = document.getElementById('live-dia-badge');
@@ -18,9 +18,9 @@
     const elCrono = document.getElementById('live-cronometro');
     const elNombre = document.getElementById('live-ejercicio-nombre');
     const elReps = document.getElementById('live-ejercicio-reps');
+    const elPeso = document.getElementById('live-ejercicio-peso');
     const elSerie = document.getElementById('live-serie-contador');
     const elSiguiente = document.getElementById('live-siguiente');
-    const inputPeso = document.getElementById('live-ejercicio-peso'); // Opcional en HTML
 
     const btnSalir = document.getElementById('btn-live-salir');
     const btnIniciar = document.getElementById('btn-iniciar-rutina');
@@ -51,9 +51,13 @@
     }
 
     function guardarPesoActualEnMemoria() {
-        if (!inputPeso) return;
-        const valor = parseFloat(inputPeso.value);
-        estado.pesosSesion[estado.ejercicioIdx] = Number.isNaN(valor) ? 0 : Math.max(0, valor);
+        if (!elPeso || !estado.dia) return;
+        const val = parseFloat(elPeso.value);
+        estado.pesosSesion[estado.ejercicioIdx] = isNaN(val) || val < 0 ? 0 : val;
+    }
+
+    if (elPeso) {
+        elPeso.addEventListener('input', guardarPesoActualEnMemoria);
     }
 
     function renderEjercicioActual() {
@@ -67,12 +71,10 @@
         elReps.textContent = `${actual.reps} repeticiones`;
         elSerie.textContent = `${estado.serieActual}/${actual.series}`;
 
-        // Carga el peso usado en esta sesión o el último peso guardado del ejercicio
-        if (inputPeso) {
-            const pesoGuardado = estado.pesosSesion[estado.ejercicioIdx] !== undefined
-                ? estado.pesosSesion[estado.ejercicioIdx]
-                : (actual.ultimoPeso || '');
-            inputPeso.value = pesoGuardado === 0 ? '' : pesoGuardado;
+        if (elPeso) {
+            const pesoGuardado = estado.pesosSesion[estado.ejercicioIdx];
+            const pesoInicial = pesoGuardado !== undefined ? pesoGuardado : (actual.ultimoPeso || '');
+            elPeso.value = pesoInicial === 0 ? '' : pesoInicial;
         }
 
         if (siguiente) {
@@ -111,10 +113,6 @@
         window.navegarA('mod-entrenamiento');
     }
 
-    if (inputPeso) {
-        inputPeso.addEventListener('input', guardarPesoActualEnMemoria);
-    }
-
     btnIniciar.addEventListener('click', () => {
         estado.iniciada = true;
         estado.inicioTimestamp = Date.now();
@@ -131,18 +129,17 @@
         });
     });
 
-    btnTerminado.addEventListener('click', async () => {
-        guardarPesoActualEnMemoria();
-
+    btnTerminado.addEventListener('click', () => {
         const ejercicios = estado.dia.ejercicios;
         const actual = ejercicios[estado.ejercicioIdx];
-        const pesoActual = estado.pesosSesion[estado.ejercicioIdx] || 0;
+
+        guardarPesoActualEnMemoria();
 
         emitirEvento('onSerieTerminada', {
             dayId: estado.dayId,
             ejercicio: actual,
             serie: estado.serieActual,
-            peso: pesoActual
+            peso: estado.pesosSesion[estado.ejercicioIdx] || 0
         });
 
         const esUltimaSerie = estado.serieActual >= actual.series;
@@ -165,20 +162,27 @@
             const duracionTotal = obtenerSegundosTranscurridos();
             detenerCronometro();
 
-            // Construye el detalle de ejercicios con el peso utilizado para IndexedDB
-            const ejerciciosRealizados = ejercicios.map((ej, idx) => ({
-                id: ej.id || null,
-                nombre: ej.nombre,
-                series: ej.series,
-                reps: ej.reps,
-                peso: estado.pesosSesion[idx] !== undefined ? estado.pesosSesion[idx] : (ej.ultimoPeso || 0)
-            }));
+            const ejerciciosRealizados = ejercicios.map((ej, idx) => {
+                const pesoFinal = estado.pesosSesion[idx] !== undefined
+                    ? estado.pesosSesion[idx]
+                    : (Number(ej.ultimoPeso) || 0);
+                ej.ultimoPeso = pesoFinal;
+                return {
+                    nombre: ej.nombre,
+                    series: ej.series,
+                    reps: ej.reps,
+                    peso: pesoFinal
+                };
+            });
 
-            await window.AppStorage.registrarSesionCompletada(
-                estado.dayId,
-                duracionTotal,
-                ejerciciosRealizados
-            );
+            // Guardar ultimoPeso actualizado en la rutina del día
+            const datos = window.AppStorage.cargarDatos();
+            if (datos.dias && datos.dias[estado.dayId]) {
+                datos.dias[estado.dayId].ejercicios = ejercicios;
+                window.AppStorage.guardarDatos({ dias: { [estado.dayId]: datos.dias[estado.dayId] } });
+            }
+
+            window.AppStorage.registrarSesionCompletada(estado.dayId, duracionTotal, ejerciciosRealizados);
 
             emitirEvento('onRutinaFinalizada', {
                 dayId: estado.dayId,
