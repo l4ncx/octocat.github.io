@@ -300,3 +300,12 @@
 .weight-input-row input:focus {
     border-color: var(--accent-primary);
 }
+.live-prev-weight {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    background: rgba(0, 201, 167, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
