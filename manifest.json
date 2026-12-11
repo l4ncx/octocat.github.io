@@ -1,8 +1,8 @@
 {
   "name": "AppGym",
   "short_name": "AppGym",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/octocat.github.io/index.html",
+  "scope": "/octocat.github.io/",
   "display": "standalone",
   "background_color": "#111E25",
   "theme_color": "#111E25"
