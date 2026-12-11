@@ -272,3 +272,36 @@
 /* =========================================================
    FIN ESTILOS MÓDULO 3
    ========================================================= */
+.live-weight-box {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 8px 14px;
+}
+
+.live-weight-box label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.live-weight-box input {
+    width: 78px;
+    background: var(--bg-main);
+    border: 1px solid rgba(0, 168, 204, 0.35);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 6px 8px;
+    outline: none;
+}
+
+.live-weight-box input:focus {
+    border-color: var(--accent-primary);
+}
