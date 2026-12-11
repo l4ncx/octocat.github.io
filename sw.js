@@ -1,4 +1,4 @@
-const CACHE_NAME = 'appgym-v3';
+const CACHE_NAME = 'appgym-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -37,15 +37,26 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  // Si es la apertura de la app o recarga de página, responde directo con index.html guardado
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./index.html', { ignoreSearch: true }).then((cached) => {
+        return cached || fetch(event.request);
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       return (
         cached ||
         fetch(event.request).then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return response;
-        }).catch(() => caches.match('./index.html'))
+        }).catch(() => caches.match('./index.html', { ignoreSearch: true }))
       );
     })
   );
