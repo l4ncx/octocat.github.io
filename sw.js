@@ -1,4 +1,4 @@
-const CACHE_NAME = 'appgym-v6';
+const CACHE_NAME = 'appgym-v7';
 const ASSETS = [
   './',
   './index.html',
