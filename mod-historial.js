@@ -1,5 +1,5 @@
 /* =========================================================
-   INICIO JS MÓDULO 6: CALENDARIO, HISTORIAL Y PROGRESO
+   INICIO JS MÓDULO 6: CALENDARIO, HISTORIAL Y PROGRESO (SERIES + KG/PLACAS)
    ========================================================= */
 (function initModuloHistorial() {
     const btnAbrir = document.getElementById('btn-historial');
@@ -33,6 +33,24 @@
         return Array.isArray(datos.sesiones) ? datos.sesiones : [];
     }
 
+    function formatearCargaEjercicio(ej) {
+        const esPlacas = ej.tipoCarga === 'placas';
+        const unidad = esPlacas ? 'placas' : 'kg';
+        const etiquetaTipo = esPlacas ? 'Placas' : 'Peso libre';
+
+        if (Array.isArray(ej.seriesDetalle) && ej.seriesDetalle.length > 0) {
+            const conValor = ej.seriesDetalle.some((v) => Number(v) > 0);
+            if (!conValor) return `${etiquetaTipo} · Sin registro`;
+            const desglose = ej.seriesDetalle
+                .map((v, i) => `S${i + 1}: ${v} ${unidad}`)
+                .join(' · ');
+            return `${etiquetaTipo} (${desglose})`;
+        }
+
+        const pesoUnico = Number(ej.peso) || 0;
+        return pesoUnico > 0 ? `${etiquetaTipo}: ${pesoUnico} ${unidad}` : `${etiquetaTipo} · Sin registro`;
+    }
+
     function renderCalendario() {
         const sesiones = obtenerSesiones();
         const fechasConSesion = new Set(sesiones.map((s) => s.fecha));
@@ -41,7 +59,7 @@
         const mes = fechaVista.getMonth();
         elMesTitulo.textContent = `${MESES[mes]} ${anio}`;
 
-        const primerDiaSemana = (new Date(anio, mes, 1).getDay() + 6) % 7; // Lunes = 0
+        const primerDiaSemana = (new Date(anio, mes, 1).getDay() + 6) % 7;
         const diasEnMes = new Date(anio, mes + 1, 0).getDate();
 
         const hoy = new Date();
@@ -99,11 +117,11 @@
             let ejerciciosHTML = '';
             if (Array.isArray(s.ejerciciosRealizados) && s.ejerciciosRealizados.length > 0) {
                 const filas = s.ejerciciosRealizados.map((ej) => {
-                    const pesoTxt = ej.peso > 0 ? `${ej.peso} kg` : 'Sin peso';
+                    const detalleCarga = formatearCargaEjercicio(ej);
                     return `
-                        <div class="sesion-ej-row">
-                            <span>${ej.nombre} (${ej.series}×${ej.reps})</span>
-                            <span>${pesoTxt}</span>
+                        <div class="sesion-ej-row" style="flex-direction: column; gap: 2px;">
+                            <span><strong>${ej.nombre}</strong> (${ej.series}×${ej.reps})</span>
+                            <span style="color: var(--accent-primary); font-weight: 600; font-size: 0.78rem;">${detalleCarga}</span>
                         </div>
                     `;
                 }).join('');
@@ -128,17 +146,26 @@
         sesiones.forEach((s) => {
             if (!Array.isArray(s.ejerciciosRealizados)) return;
             s.ejerciciosRealizados.forEach((ej) => {
-                const peso = Number(ej.peso);
-                if (!ej.nombre || isNaN(peso) || peso <= 0) return;
+                if (!ej.nombre) return;
+                const tipoCarga = ej.tipoCarga === 'placas' ? 'placas' : 'kg';
 
-                const clave = ej.nombre.trim().toLowerCase();
+                let maxSesion = 0;
+                if (Array.isArray(ej.seriesDetalle) && ej.seriesDetalle.length > 0) {
+                    maxSesion = Math.max(...ej.seriesDetalle.map((v) => Number(v) || 0));
+                } else {
+                    maxSesion = Number(ej.peso) || 0;
+                }
+                if (maxSesion <= 0) return;
+
+                const clave = `${ej.nombre.trim().toLowerCase()}__${tipoCarga}`;
                 if (!mapaEjercicios[clave]) {
                     mapaEjercicios[clave] = {
                         nombre: ej.nombre.trim(),
-                        pesos: []
+                        tipoCarga,
+                        valores: []
                     };
                 }
-                mapaEjercicios[clave].pesos.push(peso);
+                mapaEjercicios[clave].valores.push(maxSesion);
             });
         });
 
@@ -146,27 +173,29 @@
         elFuerzaLista.innerHTML = '';
 
         if (lista.length === 0) {
-            elFuerzaLista.innerHTML = '<p class="hist-empty">Anota el peso (kg) durante tus entrenamientos para ver tu incremento de fuerza aquí.</p>';
+            elFuerzaLista.innerHTML = '<p class="hist-empty">Anota el peso (kg) o placas en cada serie para ver tu incremento de fuerza aquí.</p>';
             return;
         }
 
         lista.forEach((ej) => {
-            const primero = ej.pesos[0];
-            const ultimo = ej.pesos[ej.pesos.length - 1];
-            const maximo = Math.max(...ej.pesos);
+            const unidad = ej.tipoCarga === 'placas' ? 'placas' : 'kg';
+            const tipoEtiqueta = ej.tipoCarga === 'placas' ? 'Placas' : 'Peso libre';
+            const primero = ej.valores[0];
+            const ultimo = ej.valores[ej.valores.length - 1];
+            const maximo = Math.max(...ej.valores);
             const diff = +(ultimo - primero).toFixed(1);
 
             let badgeClass = 'hist-badge-neutral';
-            let badgeTxt = `${ultimo} kg`;
-            if (ej.pesos.length > 1) {
+            let badgeTxt = `${ultimo} ${unidad}`;
+            if (ej.valores.length > 1) {
                 if (diff > 0) {
                     badgeClass = 'hist-badge-up';
-                    badgeTxt = `+${diff} kg`;
+                    badgeTxt = `+${diff} ${unidad}`;
                 } else if (diff < 0) {
                     badgeClass = 'hist-badge-warn';
-                    badgeTxt = `${diff} kg`;
+                    badgeTxt = `${diff} ${unidad}`;
                 } else {
-                    badgeTxt = '0 kg';
+                    badgeTxt = `0 ${unidad}`;
                 }
             }
 
@@ -174,11 +203,11 @@
             item.className = 'hist-item';
             item.innerHTML = `
                 <div class="hist-item-top">
-                    <span class="hist-item-name">${ej.nombre}</span>
+                    <span class="hist-item-name">${ej.nombre} <small style="color: var(--text-secondary); font-weight: 500;">(${tipoEtiqueta})</small></span>
                     <span class="${badgeClass}">${badgeTxt}</span>
                 </div>
                 <div class="hist-item-sub">
-                    Inicio: ${primero} kg · Último: ${ultimo} kg · Récord: ${maximo} kg
+                    Inicio: ${primero} ${unidad} · Último: ${ultimo} ${unidad} · Récord: ${maximo} ${unidad}
                 </div>
             `;
             elFuerzaLista.appendChild(item);
