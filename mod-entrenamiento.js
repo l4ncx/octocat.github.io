@@ -20,6 +20,7 @@
     const elReps = document.getElementById('live-ejercicio-reps');
     const elPeso = document.getElementById('live-ejercicio-peso');
     const elPesoLabel = document.getElementById('live-peso-label');
+   const elPesoAnterior = document.getElementById('live-peso-anterior');
     const botonesTipo = document.querySelectorAll('.weight-type-switch .type-btn');
     const elSerie = document.getElementById('live-serie-contador');
     const elSiguiente = document.getElementById('live-siguiente');
@@ -69,7 +70,7 @@
         });
         if (elPesoLabel) {
             const unidad = tipoCarga === 'placas' ? 'placas' : 'kg';
-            elPesoLabel.textContent = `Serie ${estado.serieActual} (${unidad})`;
+            elPesoLabel.textContent = `Hoy S${estado.serieActual} (${unidad})`;
         }
         if (elPeso) {
             elPeso.step = tipoCarga === 'placas' ? '1' : '0.5';
@@ -110,19 +111,34 @@
 
         actualizarUIEtiquetaPeso(reg.tipoCarga);
 
+        // Mostrar referencia de la sesión anterior para ESTA serie exacta (S1, S2, S3...)
+        const tieneHistorialSeries = Array.isArray(actual.ultimasSeries);
+        const valorAnteriorSerie = tieneHistorialSeries ? actual.ultimasSeries[estado.serieActual - 1] : undefined;
+        const unidadAnterior = actual.tipoCarga === 'placas' ? 'placas' : 'kg';
+
+        if (elPesoAnterior) {
+            if (valorAnteriorSerie !== undefined && Number(valorAnteriorSerie) > 0) {
+                elPesoAnterior.textContent = `Anterior (S${estado.serieActual}): ${valorAnteriorSerie} ${unidadAnterior}`;
+            } else if (!tieneHistorialSeries && Number(actual.ultimoPeso) > 0) {
+                elPesoAnterior.textContent = `Anterior: ${actual.ultimoPeso} ${unidadAnterior}`;
+            } else {
+                elPesoAnterior.textContent = `Anterior (S${estado.serieActual}): Sin registro`;
+            }
+        }
+
         if (elPeso) {
+            // Prioridad: 1) Lo que ya escribiste en esta serie hoy -> 2) Lo de esta misma serie la sesión pasada -> 3) Serie anterior de hoy
             let valorMostrar = reg.series[estado.serieActual];
+            if (valorMostrar === undefined && valorAnteriorSerie !== undefined) {
+                valorMostrar = valorAnteriorSerie;
+            }
             if (valorMostrar === undefined && estado.serieActual > 1 && reg.series[estado.serieActual - 1] !== undefined) {
                 valorMostrar = reg.series[estado.serieActual - 1];
-                reg.series[estado.serieActual] = valorMostrar;
-            }
-            if (valorMostrar === undefined && Array.isArray(actual.ultimasSeries)) {
-                valorMostrar = actual.ultimasSeries[estado.serieActual - 1];
             }
             if (valorMostrar === undefined) {
                 valorMostrar = actual.ultimoPeso || '';
             }
-            elPeso.value = !valorMostrar || valorMostrar === 0 ? '' : valorMostrar;
+           elPeso.value = !valorMostrar || valorMostrar === 0 ? '' : valorMostrar;
         }
 
         if (siguiente) {
@@ -131,7 +147,6 @@
             elSiguiente.textContent = 'Último ejercicio del día';
         }
     }
-
     function abrirEntrenamiento(dayId) {
         const dia = window.AppStorage.obtenerDia(dayId);
         if (!dia || !dia.ejercicios || dia.ejercicios.length === 0) {
