@@ -1,4 +1,4 @@
-const CACHE_NAME = 'appgym-v5';
+const CACHE_NAME = 'appgym-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -9,12 +9,14 @@ const ASSETS = [
   './mod-entrenamiento.css',
   './mod-descanso.css',
   './mod-ajustes.css',
+  './mod-historial.css',
   './storage.js',
   './mod-inicio.js',
   './mod-editor.js',
   './mod-entrenamiento.js',
   './mod-descanso.js',
-  './mod-ajustes.js'
+  './mod-ajustes.js',
+  './mod-historial.js'
 ];
 
 self.addEventListener('install', (event) => {
