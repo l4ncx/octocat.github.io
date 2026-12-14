@@ -1,5 +1,5 @@
 /* =========================================================
-   INICIO JS MÓDULO 3: ENTRENAMIENTO EN VIVO (SERIE A SERIE + PLACAS/KG)
+   INICIO JS MÓDULO 3: ENTRENAMIENTO EN VIVO (SERIE A SERIE + PLACAS/KG + RIR)
    ========================================================= */
 (function initModuloEntrenamiento() {
     let estado = {
@@ -18,9 +18,10 @@
     const elCrono = document.getElementById('live-cronometro');
     const elNombre = document.getElementById('live-ejercicio-nombre');
     const elReps = document.getElementById('live-ejercicio-reps');
+    const elRir = document.getElementById('live-ejercicio-rir');
     const elPeso = document.getElementById('live-ejercicio-peso');
     const elPesoLabel = document.getElementById('live-peso-label');
-   const elPesoAnterior = document.getElementById('live-peso-anterior');
+    const elPesoAnterior = document.getElementById('live-peso-anterior');
     const botonesTipo = document.querySelectorAll('.weight-type-switch .type-btn');
     const elSerie = document.getElementById('live-serie-contador');
     const elSiguiente = document.getElementById('live-siguiente');
@@ -51,6 +52,17 @@
 
     function actualizarCronometroUI() {
         elCrono.textContent = window.AppStorage.formatearTiempo(obtenerSegundosTranscurridos());
+    }
+
+    function traducirRpeARir(rpe) {
+        const val = parseFloat(rpe);
+        if (isNaN(val) || val < 1 || val > 10) return '';
+        const rir = 10 - val;
+        if (rir === 0) return `RIR 0 · Al fallo (RPE ${val})`;
+        if (!Number.isInteger(rir)) {
+            return `RIR ${Math.floor(rir)}-${Math.ceil(rir)} (RPE ${val})`;
+        }
+        return `RIR ${rir} (RPE ${val})`;
     }
 
     function asegurarRegistroEjercicio(idx) {
@@ -107,6 +119,18 @@
         elProgreso.textContent = `Ejercicio ${estado.ejercicioIdx + 1} de ${ejercicios.length}`;
         elNombre.textContent = actual.nombre;
         elReps.textContent = `${actual.reps} repeticiones`;
+
+        if (elRir) {
+            const textoRir = traducirRpeARir(actual.rpe);
+            if (textoRir) {
+                elRir.textContent = textoRir;
+                elRir.style.display = 'inline-block';
+            } else {
+                elRir.textContent = '';
+                elRir.style.display = 'none';
+            }
+        }
+
         elSerie.textContent = `${estado.serieActual}/${actual.series}`;
 
         actualizarUIEtiquetaPeso(reg.tipoCarga);
@@ -138,7 +162,7 @@
             if (valorMostrar === undefined) {
                 valorMostrar = actual.ultimoPeso || '';
             }
-           elPeso.value = !valorMostrar || valorMostrar === 0 ? '' : valorMostrar;
+            elPeso.value = !valorMostrar || valorMostrar === 0 ? '' : valorMostrar;
         }
 
         if (siguiente) {
@@ -147,6 +171,7 @@
             elSiguiente.textContent = 'Último ejercicio del día';
         }
     }
+
     function abrirEntrenamiento(dayId) {
         const dia = window.AppStorage.obtenerDia(dayId);
         if (!dia || !dia.ejercicios || dia.ejercicios.length === 0) {
@@ -248,6 +273,7 @@
                     nombre: ej.nombre,
                     series: ej.series,
                     reps: ej.reps,
+                    rpe: ej.rpe || '',
                     tipoCarga: reg.tipoCarga,
                     seriesDetalle,
                     peso: maxCarga
