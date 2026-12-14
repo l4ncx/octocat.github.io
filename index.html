@@ -7,6 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#111E25">
     <title>AppGym</title>
+    <link rel="manifest" href="manifest.json">
 
     <!-- ESTILOS GLOBALES (PALETA NORDIC ATHLETIC) -->
    <link rel="stylesheet" href="base.css">
@@ -19,6 +20,7 @@
     <!-- Aquí agregaremos: mod-editor.css, mod-entrenamiento.css, mod-descanso.css, mod-ajustes.css -->
 </head>
 <body>
+    <div class="app-container">
     <!-- =======================================================
              INICIO MÓDULO 1: INTERFAZ INICIAL (MENÚ SEMANAL)
              ======================================================= -->
@@ -260,39 +262,19 @@
                 <div class="live-exercise-box">
                     <h2 id="live-ejercicio-nombre">Press de Banca</h2>
                     <p id="live-ejercicio-reps">10-12 repeticiones</p>
-                    <div class="live-weight-box">
-                        <div class="weight-type-switch" role="group" aria-label="Tipo de carga">
-                            <button type="button" class="type-btn active" data-tipo="kg">Peso (kg)</button>
-                            <button type="button" class="type-btn" data-tipo="placas">Placas</button>
-                        </div>
-                        <div class="live-weight-box">
-                        <div class="weight-type-switch" role="group" aria-label="Tipo de carga">
-                            <button type="button" class="type-btn active" data-tipo="kg">Peso (kg)</button>
-                            <button type="button" class="type-btn" data-tipo="placas">Placas</button>
-                        </div>
-                        <p id="live-peso-anterior" class="live-prev-weight">Anterior (S1): Sin registro</p>
-                        <div class="weight-input-row">
-                            <label for="live-ejercicio-peso" id="live-peso-label">Hoy S1 (kg)</label>
-                            <input type="number" id="live-ejercicio-peso" min="0" step="0.5" inputmode="decimal" placeholder="0">
-                        </div>
-                    </div>
-                        <div class="weight-input-row">
-                            <label for="live-ejercicio-peso" id="live-peso-label">Serie 1 (kg)</label>
-                            <input type="number" id="live-ejercicio-peso" min="0" step="0.5" inputmode="decimal" placeholder="0">
-                        </div>
-                    </div>
-                    <div class="live-weight-box">
-                        <label for="live-ejercicio-peso">Peso usado (kg)</label>
-                        <input type="number" id="live-ejercicio-peso" min="0" step="0.5" inputmode="decimal" placeholder="0">
-                    </div>
-                </div>
-               
-
+                    
                 <div class="live-weight-box">
-                        <label for="live-ejercicio-peso">Peso usado (kg):</label>
-                        <input type="number" id="live-ejercicio-peso" class="live-weight-input" min="0" step="0.5" placeholder="0">
-                    </div>
-
+    <div class="weight-type-switch" role="group" aria-label="Tipo de carga">
+        <button type="button" class="type-btn active" data-tipo="kg">Peso (kg)</button>
+        <button type="button" class="type-btn" data-tipo="placas">Placas</button>
+    </div>
+    <p id="live-peso-anterior" class="live-prev-weight">Anterior (S1): Sin registro</p>
+    <div class="weight-input-row">
+        <label for="live-ejercicio-peso" id="live-peso-label">Hoy S1 (kg)</label>
+        <input type="number" id="live-ejercicio-peso" min="0" step="0.5" inputmode="decimal" placeholder="0">
+    </div>
+</div>
+           </div>         
                 <div class="live-series-box">
                     <span class="series-number" id="live-serie-contador">1/4</span>
                     <span class="series-label">SERIE ACTUAL</span>
