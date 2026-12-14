@@ -309,3 +309,13 @@
     padding: 4px 10px;
     border-radius: 999px;
 }
+#mod-entrenamiento .live-rir-badge {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background-color: rgba(0, 168, 204, 0.14);
+    border: 1px solid rgba(0, 168, 204, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
