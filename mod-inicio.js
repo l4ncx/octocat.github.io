@@ -40,6 +40,32 @@
                 avgEl.classList.add('empty');
             }
         });
+
+        // Actualizar contador semanal (Lunes a Domingo)
+        const bannerTexto = document.querySelector('.weekly-banner p');
+        if (bannerTexto) {
+            const datos = window.AppStorage.cargarDatos();
+            const sesiones = Array.isArray(datos.sesiones) ? datos.sesiones : [];
+            const hoy = new Date();
+            hoy.setHours(0, 0, 0, 0);
+
+            const diaSemana = hoy.getDay(); // 0 = Domingo, 1 = Lunes...
+            const diffLunes = diaSemana === 0 ? -6 : 1 - diaSemana;
+            const inicioSemana = new Date(hoy);
+            inicioSemana.setDate(hoy.getDate() + diffLunes);
+
+            const completadosSemana = sesiones.filter((s) => {
+                if (!s.fecha) return false;
+                const [y, m, d] = s.fecha.split('-').map(Number);
+                const fechaSesion = new Date(y, m - 1, d);
+                return fechaSesion >= inicioSemana && fechaSesion <= hoy;
+            }).length;
+
+            const texto = completadosSemana === 1
+                ? 'entrenamiento completado esta semana'
+                : 'entrenamientos completados esta semana';
+            bannerTexto.innerHTML = `<strong>${completadosSemana}</strong> ${texto}`;
+        }
     }
 
     // Conectar botón lápiz de cada tarjeta -> abre Módulo 2
