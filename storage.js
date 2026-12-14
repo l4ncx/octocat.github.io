@@ -290,7 +290,7 @@
         await persistirDiaEnDB(cacheEstado.dias[key]);
     }
 
-    async function agregarEjercicio(dayId, nombre, series, reps, peso = 0) {
+    async function agregarEjercicio(dayId, nombre, series, reps, peso = 0, rpe = '') {
         const key = String(dayId);
         if (!cacheEstado.dias[key]) return;
         cacheEstado.dias[key].ejercicios.push({
@@ -298,7 +298,8 @@
             nombre: nombre.trim(),
             series: parseInt(series, 10),
             reps: String(reps).trim(),
-            ultimoPeso: Number(peso) || 0
+            ultimoPeso: Number(peso) || 0,
+            rpe: rpe !== '' && rpe !== null ? String(rpe).trim() : ''
         });
         await persistirDiaEnDB(cacheEstado.dias[key]);
     }
