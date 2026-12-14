@@ -14,6 +14,7 @@
     const elInputEjercicio = document.getElementById('input-ejercicio');
     const elInputSeries = document.getElementById('input-series');
     const elInputReps = document.getElementById('input-reps');
+    const elInputRpe = document.getElementById('input-rpe');
     const btnVolver = document.getElementById('btn-editor-volver');
 
     function mostrarGuardado() {
@@ -42,6 +43,11 @@
         }
 
         ejercicios.forEach((ej, index) => {
+            const rpeVal = parseFloat(ej.rpe);
+            const textoRpe = !isNaN(rpeVal)
+                ? ` · RPE ${rpeVal} (RIR ${Number.isInteger(10 - rpeVal) ? 10 - rpeVal : `${Math.floor(10 - rpeVal)}-${Math.ceil(10 - rpeVal)}`})`
+                : '';
+
             const li = document.createElement('li');
             li.className = 'exercise-item';
             li.innerHTML = `
@@ -49,7 +55,7 @@
                     <span class="exercise-order">${index + 1}</span>
                     <div class="exercise-info">
                         <p class="exercise-name"></p>
-                        <p class="exercise-meta">${ej.series} series · ${ej.reps} reps</p>
+                        <p class="exercise-meta">${ej.series} series · ${ej.reps} reps${textoRpe}</p>
                     </div>
                 </div>
                 <div class="exercise-actions">
@@ -112,10 +118,11 @@
         const nombre = elInputEjercicio.value.trim();
         const series = elInputSeries.value;
         const reps = elInputReps.value.trim();
+        const rpe = elInputRpe ? elInputRpe.value.trim() : '';
 
         if (!nombre || !series || !reps) return;
 
-        await window.AppStorage.agregarEjercicio(diaActivoId, nombre, series, reps);
+        await window.AppStorage.agregarEjercicio(diaActivoId, nombre, series, reps, 0, rpe);
         elForm.reset();
         elInputEjercicio.focus();
         renderListaEjercicios();
